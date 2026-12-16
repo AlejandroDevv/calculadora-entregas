@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import type { EntregaDia } from "../type";
+import ListaDias from "./ListaDias";
 
 export default function Formulario() {
   const [dadosForm, setDadosForm] = useState({
@@ -52,11 +53,7 @@ export default function Formulario() {
     localStorage.setItem("dias", JSON.stringify(dias));
   }, [dias]);
 
-  const lucroTotal = dias.reduce((soma, dia) => {
-    return soma + (dia.valorRecebido - dia.gastoCombustivel);
-  }, 0);
-
-  console.log(lucroTotal);
+  
   return (
     <div>
       <form onSubmit={handleSubmit}>
@@ -116,18 +113,7 @@ export default function Formulario() {
 
         <button type="submit">Salvar dia</button>
       </form>
-
-      <ul>
-        {dias.map((dia) => (
-          <li key={dia.id}>
-            {dia.data} | {dia.cidade} | {dia.km} km | Lucro: R${" "}
-            {(dia.valorRecebido - dia.gastoCombustivel).toFixed(2)}
-          </li>
-        ))}
-      </ul>
-      <p>Lucro total: R$ {lucroTotal.toFixed(2)}</p>
-
-      {/* <p>{JSON.stringify(dadosForm)}</p> */}
+      <ListaDias dias={dias} />
     </div>
   );
 }
