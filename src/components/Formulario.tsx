@@ -34,6 +34,17 @@ export default function Formulario() {
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (
+      dadosForm.cidade === "" ||
+      dadosForm.km === 0 ||
+      dadosForm.data === "" ||
+      dadosForm.gastoCombustivel === 0 ||
+      dadosForm.pacotes === 0 ||
+      dadosForm.valorRecebido === 0
+    ) {
+      alert("Por favor, preencher o campo!");
+      return;
+    }
     const novoDia = {
       id: crypto.randomUUID(),
       ...dadosForm,
@@ -49,15 +60,17 @@ export default function Formulario() {
     });
   }
 
-  function excluirDia(id:string){
-    setDias(dias.filter((dia) => dia.id !== id))
+  function excluirDia(id: string) {
+    setDias(dias.filter((dia) => dia.id !== id));
   }
 
   useEffect(() => {
     localStorage.setItem("dias", JSON.stringify(dias));
   }, [dias]);
 
-  
+  const hoje = new Date().toLocaleDateString("sv-SE");
+
+
   return (
     <div>
       <form onSubmit={handleSubmit}>
@@ -82,6 +95,7 @@ export default function Formulario() {
         <label htmlFor="data">Data: </label>
         <input
           type="date"
+          max={hoje}
           placeholder="Digite a data"
           id="data"
           value={dadosForm.data}
