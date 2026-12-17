@@ -49,6 +49,10 @@ export default function Formulario() {
     });
   }
 
+  function excluirDia(id:string){
+    setDias(dias.filter((dia) => dia.id !== id))
+  }
+
   useEffect(() => {
     localStorage.setItem("dias", JSON.stringify(dias));
   }, [dias]);
@@ -113,7 +117,7 @@ export default function Formulario() {
 
         <button type="submit">Salvar dia</button>
       </form>
-      <ListaDias dias={dias} />
+      <ListaDias dias={dias} excluirDia={excluirDia} />
     </div>
   );
 }
