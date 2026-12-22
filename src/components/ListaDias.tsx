@@ -1,4 +1,5 @@
 import type { EntregaDia } from "../type";
+import ItemDia from "./ItemDias"
 
 interface ListaDiasProps {
   dias: EntregaDia[];
@@ -14,11 +15,7 @@ export default function ListaDias({ dias, excluirDia }: ListaDiasProps) {
     <>
       <ul>
         {dias.map((dia) => (
-          <li key={dia.id}>
-            {dia.data} | {dia.cidade} | {dia.km} km | Lucro: R${" "}
-            {(dia.valorRecebido - dia.gastoCombustivel).toFixed(2)}
-            <button onClick={() => excluirDia(dia.id)}>Excluir</button>
-          </li>
+          <ItemDia key={dia.id} dia={dia} excluirDia={excluirDia}/>
         ))}
       </ul>
       <p>Lucro total: R$ {lucroTotal.toFixed(2)}</p>
