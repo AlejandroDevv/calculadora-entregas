@@ -18,7 +18,7 @@ export default function ListaDias({ dias, excluirDia }: ListaDiasProps) {
           <ItemDia key={dia.id} dia={dia} excluirDia={excluirDia}/>
         ))}
       </ul>
-      <p>Lucro total: R$ {lucroTotal.toFixed(2)}</p>
+      <p>Lucro total: {lucroTotal.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}</p>
     </>
   );
 }

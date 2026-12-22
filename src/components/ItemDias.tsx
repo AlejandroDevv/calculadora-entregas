@@ -6,10 +6,11 @@ interface ItemDiaProps {
 }
 
 export default function ItemDia({ dia, excluirDia }: ItemDiaProps) {
+  const lucro = dia.valorRecebido - dia.gastoCombustivel;
   return (
     <li>
-      {dia.data} | {dia.cidade} | {dia.km} km | Lucro: R${" "}
-      {(dia.valorRecebido - dia.gastoCombustivel).toFixed(2)}
+      {dia.data} | {dia.cidade} | {dia.km} km | Lucro:{" "}
+      {lucro.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}
       <button onClick={() => excluirDia(dia.id)}>Excluir</button>
     </li>
   );
