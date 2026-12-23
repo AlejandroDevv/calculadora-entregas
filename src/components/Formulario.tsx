@@ -1,7 +1,13 @@
 import { useState, useEffect } from "react";
-import type { EntregaDia } from "../type";
+import type { EntregaDia, Cidade } from "../type";
 import ListaDias from "./ListaDias";
 
+const normalizar = (texto: string) =>
+  texto
+    .normalize("NFD") //separa a letra do acento: "ã" vira "a" + "~"
+    .replace(/\p{Diacritic}/gu, "") // apaga os acentos
+    .toLowerCase() // tudo minúsculo
+    .trim(); // tira espaços das pontas
 export default function Formulario() {
   const [dadosForm, setDadosForm] = useState({
     cidade: "",
@@ -16,6 +22,16 @@ export default function Formulario() {
     const salvo = localStorage.getItem("dias");
     return salvo ? JSON.parse(salvo) : [];
   });
+
+  const [cidadesSP, setCidadesSP] = useState<Cidade[]>([]);
+
+  useEffect(() => {
+    fetch(
+      "https://servicodados.ibge.gov.br/api/v1/localidades/estados/SP/municipios",
+    )
+      .then((r) => r.json())
+      .then((dados) => setCidadesSP(dados));
+  }, []);
 
   function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
     const valores1 = e.target.id;
@@ -45,6 +61,17 @@ export default function Formulario() {
       alert("Por favor, preencher o campo!");
       return;
     }
+    const cidadeExiste = cidadesSP.some(
+      (cidade) => normalizar(cidade.nome) === normalizar(dadosForm.cidade),
+    );
+
+    if (!cidadeExiste) {
+      alert(
+        "Cidade inválida! Por favor, digite uma cidade válida de São Paulo.",
+      );
+      return;
+    }
+
     const novoDia = {
       id: crypto.randomUUID(),
       ...dadosForm,
@@ -69,7 +96,6 @@ export default function Formulario() {
   }, [dias]);
 
   const hoje = new Date().toLocaleDateString("sv-SE");
-
 
   return (
     <div>

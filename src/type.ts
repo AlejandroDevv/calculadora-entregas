@@ -7,3 +7,8 @@ export interface EntregaDia {
   pacotes: number;
   valorRecebido: number;
 }
+
+export interface Cidade {
+  id: number;
+  nome: string;
+}
