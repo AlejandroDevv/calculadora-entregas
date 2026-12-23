@@ -103,12 +103,18 @@ export default function Formulario() {
         <label htmlFor="cidade">Nome da Cidade: </label>
 
         <input
+          list="cidadesSP"
           type="text"
           placeholder="Digite o nome de uma cidade"
           id="cidade"
           value={dadosForm.cidade}
           onChange={handleChange}
         />
+        <datalist id="cidadesSP">
+          {cidadesSP.map((cidade) => (
+            <option value={cidade.nome} key={cidade.id} />
+          ))}
+        </datalist>
         <label htmlFor="km">Quilometragem</label>
         <input
           type="number"
