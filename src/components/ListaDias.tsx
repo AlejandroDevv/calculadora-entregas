@@ -11,10 +11,12 @@ export default function ListaDias({ dias, excluirDia }: ListaDiasProps) {
     return soma + (dia.valorRecebido - dia.gastoCombustivel);
   }, 0);
 
+  const diasOrdenados = [...dias].sort((a, b) => b.data.localeCompare(a.data));
+
   return (
     <>
       <ul>
-        {dias.map((dia) => (
+        {diasOrdenados.map((dia) => (
           <ItemDia key={dia.id} dia={dia} excluirDia={excluirDia}/>
         ))}
       </ul>

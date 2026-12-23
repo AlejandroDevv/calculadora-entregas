@@ -8,6 +8,7 @@ const normalizar = (texto: string) =>
     .replace(/\p{Diacritic}/gu, "") // apaga os acentos
     .toLowerCase() // tudo minúsculo
     .trim(); // tira espaços das pontas
+
 export default function Formulario() {
   const [dadosForm, setDadosForm] = useState({
     cidade: "",
@@ -61,20 +62,21 @@ export default function Formulario() {
       alert("Por favor, preencher o campo!");
       return;
     }
-    const cidadeExiste = cidadesSP.some(
+    const cidadeEncontrada = cidadesSP.find(
       (cidade) => normalizar(cidade.nome) === normalizar(dadosForm.cidade),
     );
 
-    if (!cidadeExiste) {
+    if (!cidadeEncontrada) {
       alert(
         "Cidade inválida! Por favor, digite uma cidade válida de São Paulo.",
       );
       return;
     }
-
+    
     const novoDia = {
       id: crypto.randomUUID(),
       ...dadosForm,
+      cidade: cidadeEncontrada.nome
     };
     setDias([...dias, novoDia]);
     setDadosForm({
