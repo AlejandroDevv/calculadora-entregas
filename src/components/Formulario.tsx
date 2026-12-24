@@ -25,13 +25,15 @@ export default function Formulario() {
   });
 
   const [cidadesSP, setCidadesSP] = useState<Cidade[]>([]);
+  const [erroApi, setErroApi] = useState(false);
 
   useEffect(() => {
     fetch(
       "https://servicodados.ibge.gov.br/api/v1/localidades/estados/SP/municipios",
     )
       .then((r) => r.json())
-      .then((dados) => setCidadesSP(dados));
+      .then((dados) => setCidadesSP(dados))
+      .catch(() => setErroApi(true));
   }, []);
 
   function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
@@ -66,17 +68,22 @@ export default function Formulario() {
       (cidade) => normalizar(cidade.nome) === normalizar(dadosForm.cidade),
     );
 
+    if(erroApi){
+      alert("NAO FOI POSSIVEL CARREGAR A LISTA DE CIDADES, VERIFIQUE SUA INTERNET E ATUALIZE A PÁGINA")
+      return
+    }
+
     if (!cidadeEncontrada) {
       alert(
         "Cidade inválida! Por favor, digite uma cidade válida de São Paulo.",
       );
       return;
     }
-    
+
     const novoDia = {
       id: crypto.randomUUID(),
       ...dadosForm,
-      cidade: cidadeEncontrada.nome
+      cidade: cidadeEncontrada.nome,
     };
     setDias([...dias, novoDia]);
     setDadosForm({
