@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
-import type { EntregaDia, Cidade } from "../type";
-import ListaDias from "./ListaDias";
+import type { Cidade, EntregaDia } from "../type";
 
 const normalizar = (texto: string) =>
   texto
@@ -9,7 +8,10 @@ const normalizar = (texto: string) =>
     .toLowerCase() // tudo minúsculo
     .trim(); // tira espaços das pontas
 
-export default function Formulario() {
+type Props = {
+  adicionarDia: (novoDia: EntregaDia ) => void;
+}; 
+export default function Formulario({ adicionarDia } : Props) {
   const [dadosForm, setDadosForm] = useState({
     cidade: "",
     km: 0,
@@ -17,11 +19,6 @@ export default function Formulario() {
     gastoCombustivel: 0,
     pacotes: 0,
     valorRecebido: 0,
-  });
-
-  const [dias, setDias] = useState<EntregaDia[]>(() => {
-    const salvo = localStorage.getItem("dias");
-    return salvo ? JSON.parse(salvo) : [];
   });
 
   const [cidadesSP, setCidadesSP] = useState<Cidade[]>([]);
@@ -68,9 +65,11 @@ export default function Formulario() {
       (cidade) => normalizar(cidade.nome) === normalizar(dadosForm.cidade),
     );
 
-    if(erroApi){
-      alert("NAO FOI POSSIVEL CARREGAR A LISTA DE CIDADES, VERIFIQUE SUA INTERNET E ATUALIZE A PÁGINA")
-      return
+    if (erroApi) {
+      alert(
+        "NAO FOI POSSIVEL CARREGAR A LISTA DE CIDADES, VERIFIQUE SUA INTERNET E ATUALIZE A PÁGINA",
+      );
+      return;
     }
 
     if (!cidadeEncontrada) {
@@ -85,7 +84,7 @@ export default function Formulario() {
       ...dadosForm,
       cidade: cidadeEncontrada.nome,
     };
-    setDias([...dias, novoDia]);
+    adicionarDia([novoDia]);
     setDadosForm({
       cidade: "",
       km: 0,
@@ -95,14 +94,6 @@ export default function Formulario() {
       valorRecebido: 0,
     });
   }
-
-  function excluirDia(id: string) {
-    setDias(dias.filter((dia) => dia.id !== id));
-  }
-
-  useEffect(() => {
-    localStorage.setItem("dias", JSON.stringify(dias));
-  }, [dias]);
 
   const hoje = new Date().toLocaleDateString("sv-SE");
 
@@ -172,7 +163,6 @@ export default function Formulario() {
 
         <button type="submit">Salvar dia</button>
       </form>
-      <ListaDias dias={dias} excluirDia={excluirDia} />
     </div>
   );
 }

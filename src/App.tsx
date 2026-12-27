@@ -1,13 +1,34 @@
-import Formulario from './components/Formulario'
+import Formulario from "./components/Formulario";
+import { useState, useEffect } from "react";
+import type { EntregaDia } from "./type";
+import ListaDias from "./components/ListaDias";
 
 function App() {
+  const [dias, setDias] = useState<EntregaDia[]>(() => {
+    const salvo = localStorage.getItem("dias");
+    return salvo ? JSON.parse(salvo) : [];
+  });
+
+  function excluirDia(id: string) {
+    setDias(dias.filter((dia) => dia.id !== id));
+  }
+
+  function adicionarDia(novoDia: EntregaDia){
+    setDias([...dias, novoDia]);
+  }
+
+  useEffect(() => {
+    localStorage.setItem("dias", JSON.stringify(dias));
+  }, [dias]);
+
   return (
     <div>
       <h1>Calculadora de Entregas</h1>
-  
-      <Formulario />
+
+      <Formulario adicionarDia={adicionarDia} />
+      <ListaDias dias={dias} excluirDia={excluirDia} />
     </div>
-  )
+  );
 }
 
-export default App
+export default App;
