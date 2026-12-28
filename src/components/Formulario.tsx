@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import type { Cidade, EntregaDia } from "../type";
+import { toast } from "react-toastify";
 
 const normalizar = (texto: string) =>
   texto
@@ -58,7 +59,7 @@ export default function Formulario({ adicionarDia }: Props) {
       dadosForm.pacotes === 0 ||
       dadosForm.valorRecebido === 0
     ) {
-      alert("Por favor, preencher o campo!");
+      toast.error("Por favor, preencher o campo!");
       return;
     }
     const cidadeEncontrada = cidadesSP.find(
@@ -66,15 +67,15 @@ export default function Formulario({ adicionarDia }: Props) {
     );
 
     if (erroApi) {
-      alert(
+      toast.error(
         "NAO FOI POSSIVEL CARREGAR A LISTA DE CIDADES, VERIFIQUE SUA INTERNET E ATUALIZE A PÁGINA",
       );
       return;
     }
 
     if (!cidadeEncontrada) {
-      alert(
-        "Cidade inválida! Por favor, digite uma cidade válida de São Paulo.",
+      toast.error(
+        "Cidade inválida! Por favor, digite uma cidade válida do Estado São Paulo.",
       );
       return;
     }
@@ -93,6 +94,7 @@ export default function Formulario({ adicionarDia }: Props) {
       pacotes: 0,
       valorRecebido: 0,
     });
+    toast.success("Dia salvo!")
   }
 
   const hoje = new Date().toLocaleDateString("sv-SE");
