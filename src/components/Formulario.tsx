@@ -170,7 +170,7 @@ export default function Formulario({ adicionarDia }: Props) {
 
         <button
           type="submit"
-          className="bg-green-600 text-white rounded-lg px-4 py-2"
+          className="bg-green-600 text-white rounded-lg px-4 py-2 hover:bg-green-800 cursor-pointer"
         >
           Salvar dia
         </button>

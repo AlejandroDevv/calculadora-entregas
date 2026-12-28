@@ -28,7 +28,7 @@ export default function ListaDias({ dias, excluirDia }: ListaDiasProps) {
         value={mesSelecionado}
         onChange={(e) => setMesSelecionado(e.target.value)}
       />
-      <ul>
+      <ul className="flex flex-col gap-2 mt-4">
         {diasOrdenados.map((dia) => (
           <ItemDia key={dia.id} dia={dia} excluirDia={excluirDia} />
         ))}

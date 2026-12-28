@@ -7,12 +7,19 @@ interface ItemDiaProps {
 
 export default function ItemDia({ dia, excluirDia }: ItemDiaProps) {
   const lucro = dia.valorRecebido - dia.gastoCombustivel;
-  const dataFormatada = new Date(dia.data + "T00:00:00").toLocaleDateString("pt-BR")
+  const dataFormatada = new Date(dia.data + "T00:00:00").toLocaleDateString(
+    "pt-BR",
+  );
   return (
-    <li>
+    <li className="flex justify-between items-center border border-gray-300 rounded-lg">
       {dataFormatada} | {dia.cidade} | {dia.km} km | Lucro:{" "}
       {lucro.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}
-      <button onClick={() => excluirDia(dia.id)}>Excluir</button>
+      <button
+        className="bg-red-600 text-white rounded-lg px-4 py-2 hover:bg-red-500 cursor-pointer"
+        onClick={() => excluirDia(dia.id)}
+      >
+        Excluir
+      </button>
     </li>
   );
 }
