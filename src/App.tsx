@@ -22,8 +22,8 @@ function App() {
   }, [dias]);
 
   return (
-    <div>
-      <h1>Calculadora de Entregas</h1>
+    <div className="max-w-md mx-auto p-4">
+      <h1 className="text-3xl font-bold text-green-600">Calculadora de Entregas</h1>
 
       <Formulario adicionarDia={adicionarDia} />
       <ListaDias dias={dias} excluirDia={excluirDia} />

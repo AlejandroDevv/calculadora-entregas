@@ -9,9 +9,9 @@ const normalizar = (texto: string) =>
     .trim(); // tira espaços das pontas
 
 type Props = {
-  adicionarDia: (novoDia: EntregaDia ) => void;
-}; 
-export default function Formulario({ adicionarDia } : Props) {
+  adicionarDia: (novoDia: EntregaDia) => void;
+};
+export default function Formulario({ adicionarDia }: Props) {
   const [dadosForm, setDadosForm] = useState({
     cidade: "",
     km: 0,
@@ -84,7 +84,7 @@ export default function Formulario({ adicionarDia } : Props) {
       ...dadosForm,
       cidade: cidadeEncontrada.nome,
     };
-    adicionarDia([novoDia]);
+    adicionarDia(novoDia);
     setDadosForm({
       cidade: "",
       km: 0,
@@ -96,13 +96,15 @@ export default function Formulario({ adicionarDia } : Props) {
   }
 
   const hoje = new Date().toLocaleDateString("sv-SE");
+  const inputClasses = "border border-gray-300 rounded-lg px-3 py-2";
 
   return (
     <div>
-      <form onSubmit={handleSubmit}>
+      <form className="flex flex-col gap-3" onSubmit={handleSubmit}>
         <label htmlFor="cidade">Nome da Cidade: </label>
 
         <input
+          className={inputClasses}
           list="cidadesSP"
           type="text"
           placeholder="Digite o nome de uma cidade"
@@ -117,6 +119,7 @@ export default function Formulario({ adicionarDia } : Props) {
         </datalist>
         <label htmlFor="km">Quilometragem</label>
         <input
+          className="border border-gray-300 rounded-lg px-3 py-2"
           type="number"
           placeholder="Digite a quilometragem"
           id="km"
@@ -126,6 +129,7 @@ export default function Formulario({ adicionarDia } : Props) {
 
         <label htmlFor="data">Data: </label>
         <input
+          className={inputClasses}
           type="date"
           max={hoje}
           placeholder="Digite a data"
@@ -136,6 +140,7 @@ export default function Formulario({ adicionarDia } : Props) {
 
         <label htmlFor="gastoCombustivel">Gasto com Combustível: </label>
         <input
+          className={inputClasses}
           type="number"
           placeholder="Digite o gasto com combustível"
           id="gastoCombustivel"
@@ -145,6 +150,7 @@ export default function Formulario({ adicionarDia } : Props) {
 
         <label htmlFor="pacotes">Pacotes</label>
         <input
+          className={inputClasses}
           type="number"
           placeholder="Digite a quantidade de pacotes"
           id="pacotes"
@@ -154,6 +160,7 @@ export default function Formulario({ adicionarDia } : Props) {
 
         <label htmlFor="valorRecebido">Valor recebido</label>
         <input
+          className={inputClasses}
           type="number"
           placeholder="Digite o valor recebido"
           id="valorRecebido"
@@ -161,7 +168,12 @@ export default function Formulario({ adicionarDia } : Props) {
           onChange={handleChange}
         />
 
-        <button type="submit">Salvar dia</button>
+        <button
+          type="submit"
+          className="bg-green-600 text-white rounded-lg px-4 py-2"
+        >
+          Salvar dia
+        </button>
       </form>
     </div>
   );
