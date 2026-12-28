@@ -27,8 +27,9 @@ export default function ListaDias({ dias, excluirDia }: ListaDiasProps) {
       Filtrar por mês
     </label>
       <input
-        className="border border-slate-400 focus:border-indigo-900 focus:outline-none text-center rounded-lg px-3 py-2"
+        className="border border-slate-400 focus:ring-1 focus:border-indigo-600 focus:outline-none text-center rounded-lg px-3 py-2"
         type="month"
+        id="mes"
         value={mesSelecionado}
         onChange={(e) => setMesSelecionado(e.target.value)}
       />
@@ -37,7 +38,7 @@ export default function ListaDias({ dias, excluirDia }: ListaDiasProps) {
           <ItemDia key={dia.id} dia={dia} excluirDia={excluirDia} />
         ))}
       </ul>
-      <p>
+      <p className="mt-4 text-lg font-bold">
         Lucro total:{" "}
         <span className={lucroTotal >= 0 ? "text-emerald-700" : "text-red-700"}>
           {lucroTotal.toLocaleString("pt-BR", {

@@ -98,7 +98,7 @@ export default function Formulario({ adicionarDia }: Props) {
   }
 
   const hoje = new Date().toLocaleDateString("sv-SE");
-  const inputClasses = "border border-slate-400 focus:border-indigo-900 focus:outline-none text-center rounded-lg px-3 py-2";
+  const inputClasses = "border border-slate-400 focus:ring-1 focus:border-indigo-900 focus:outline-none text-center rounded-lg px-3 py-2";
 
   return (
     <div>
