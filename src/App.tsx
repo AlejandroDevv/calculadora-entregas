@@ -24,14 +24,19 @@ function App() {
   }, [dias]);
 
   return (
-    <div className="max-w-md mx-auto p-4">
-      <h1 className="text-3xl font-bold text-green-600">
-        Calculadora de Entregas
-      </h1>
+    <div className="min-h-screen py-8 px-4">
+      <div className="fixed inset-0 -z-10 bg-[url('/fundo-mobile.jpg')] md:bg-[url('/fundo.jpg')] bg-cover bg-center" />
 
-      <Formulario adicionarDia={adicionarDia} />
-      <ListaDias dias={dias} excluirDia={excluirDia} />
-      <ToastContainer />
+      <div className="max-w-md mx-auto bg-white/30 md:bg-white/70 md:backdrop-blur-md border border-white/60 rounded-2xl shadow-xl p-6 text-slate-800 text-center">
+        <h1 className="text-2xl font-bold text-green-600 text-center mb-6">
+          Calculadora de Entregas
+        </h1>
+
+        <Formulario adicionarDia={adicionarDia} />
+        <ListaDias dias={dias} excluirDia={excluirDia} />
+      </div>
+
+      <ToastContainer position="bottom-center" autoClose={2000} />
     </div>
   );
 }
