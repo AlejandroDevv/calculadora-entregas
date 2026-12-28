@@ -23,7 +23,11 @@ export default function ListaDias({ dias, excluirDia }: ListaDiasProps) {
 
   return (
     <>
+    <label htmlFor="mes" className="block mt-4 mb-2">
+      Filtrar por mês
+    </label>
       <input
+        className="border border-slate-400 focus:border-indigo-900 focus:outline-none text-center rounded-lg px-3 py-2"
         type="month"
         value={mesSelecionado}
         onChange={(e) => setMesSelecionado(e.target.value)}
@@ -35,10 +39,12 @@ export default function ListaDias({ dias, excluirDia }: ListaDiasProps) {
       </ul>
       <p>
         Lucro total:{" "}
-        <span className={lucroTotal >=0 ? "text-emerald-700" : "text-red-700"}>{lucroTotal.toLocaleString("pt-BR", {
-          style: "currency",
-          currency: "BRL",
-        })}</span>
+        <span className={lucroTotal >= 0 ? "text-emerald-700" : "text-red-700"}>
+          {lucroTotal.toLocaleString("pt-BR", {
+            style: "currency",
+            currency: "BRL",
+          })}
+        </span>
       </p>
     </>
   );

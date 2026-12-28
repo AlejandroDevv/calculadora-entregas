@@ -28,7 +28,7 @@ function App() {
       <div className="min-h-screen py-8 px-4">
         <div className="fixed inset-0 -z-10 bg-[url('/fundo-mobile.jpg')] md:bg-[url('/fundo.jpg')] bg-cover bg-center" />
 
-        <div className="max-w-md mx-auto bg-white/30 md:bg-white/70 md:backdrop-blur-md border border-white/60 rounded-2xl shadow-xl p-6 text-slate-800 text-center">
+        <div className="max-w-md mx-auto bg-white/30 md:bg-white/70 md:backdrop-blur-md border border-white/60 rounded-2xl shadow-xl p-6 text-indigo-900 font-semibold text-center">
           <h1 className="text-2xl font-bold text-indigo-900 text-center mb-6">
             Calculadora de Entregas
           </h1>

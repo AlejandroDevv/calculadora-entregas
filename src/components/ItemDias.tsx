@@ -11,11 +11,21 @@ export default function ItemDia({ dia, excluirDia }: ItemDiaProps) {
     "pt-BR",
   );
   return (
-    <li className="flex justify-between items-center border border-gray-300 rounded-lg">
-      {dataFormatada} | {dia.cidade} | {dia.km} km | Lucro:{" "}
-      <span className={ lucro >=0 ? "text-emerald-700" : "text-red-700"}>
-        {lucro.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}
-      </span>
+    <li className="flex justify-between items-center border border-slate-400 rounded-lg text-left p-3 gap-2">
+      <div>
+        <p>
+          {dataFormatada} | {dia.cidade}
+        </p>
+        <p>
+          {dia.km} km | Lucro:{" "}
+          <span className={lucro >= 0 ? "text-emerald-700" : "text-red-700"}>
+            {lucro.toLocaleString("pt-BR", {
+              style: "currency",
+              currency: "BRL",
+            })}
+          </span>
+        </p>
+      </div>
       <button
         className="bg-red-600 text-white rounded-lg px-4 py-2 hover:bg-red-500 cursor-pointer"
         onClick={() => excluirDia(dia.id)}
