@@ -35,10 +35,10 @@ export default function ListaDias({ dias, excluirDia }: ListaDiasProps) {
       </ul>
       <p>
         Lucro total:{" "}
-        {lucroTotal.toLocaleString("pt-BR", {
+        <span className={lucroTotal >=0 ? "text-emerald-700" : "text-red-700"}>{lucroTotal.toLocaleString("pt-BR", {
           style: "currency",
           currency: "BRL",
-        })}
+        })}</span>
       </p>
     </>
   );

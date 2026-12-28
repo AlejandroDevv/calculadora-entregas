@@ -98,7 +98,7 @@ export default function Formulario({ adicionarDia }: Props) {
   }
 
   const hoje = new Date().toLocaleDateString("sv-SE");
-  const inputClasses = "border border-gray-300 text-center rounded-lg px-3 py-2";
+  const inputClasses = "border border-slate-400 focus:border-indigo-900 focus:outline-none text-center rounded-lg px-3 py-2";
 
   return (
     <div>
@@ -121,7 +121,7 @@ export default function Formulario({ adicionarDia }: Props) {
         </datalist>
         <label htmlFor="km">Quilometragem</label>
         <input
-          className="border border-gray-300 rounded-lg px-3 py-2"
+          className={inputClasses}
           type="number"
           placeholder="Digite a quilometragem"
           id="km"
@@ -172,7 +172,7 @@ export default function Formulario({ adicionarDia }: Props) {
 
         <button
           type="submit"
-          className="bg-green-600 text-white rounded-lg px-4 py-2 hover:bg-green-800 cursor-pointer"
+          className="bg-indigo-900 text-white rounded-lg px-4 py-2 hover:bg-indigo-700 cursor-pointer"
         >
           Salvar dia
         </button>
