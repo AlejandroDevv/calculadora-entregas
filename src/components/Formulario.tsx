@@ -133,6 +133,7 @@ export default function Formulario({ adicionarDia }: Props) {
         <input
           className={inputClasses}
           type="date"
+          min="2025-01-01"
           max={hoje}
           placeholder="Digite a data"
           id="data"
