@@ -1,78 +1,60 @@
-# React + TypeScript + Vite
+# Calculadora de Lucro por Rota de Entrega
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Projeto voltado para motoristas que entregam compras online.
+Com ela, o entregador registra cada dia de rota e acompanha o lucro (valor recebido menos o gasto com combustível), os quilômetros rodados, a quantidade de pacotes e o lucro por km.
 
-Currently, two official plugins are available:
+[Acesse o projeto](https://calculadora-entregas-inky.vercel.app/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Funcionalidades
+- Cadastrar cada dia de rota (data, cidade, km, gasto com combustível, pacotes e valor recebido)
+- Sugerir e validar cidades de São Paulo com a API do IBGE
+- Avisar quando há campos vazios e confirmar o cadastro ou a exclusão
+- Excluir um dia cadastrado
+- Ver o lucro de cada dia e o lucro total
+- Acompanhar km rodados, total de pacotes e lucro por km
+- Filtrar os dias por mês
+- Manter os dados salvos no navegador, mesmo após recarregar a página
 
-## React Compiler
+## Tecnologias
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- React-Toastify
+- API de Localidades do IBGE
+- localStorage
+- Vercel
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+## Como rodar o projeto
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+É preciso ter o Node.js e o Git instalados.
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+1. Clone o repositório:
+```bash
+git clone https://github.com/AlejandroDevv/calculadora-entregas.git
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+2. Entre na pasta do projeto:
+```bash
+cd calculadora-entregas
 ```
+
+3. Instale as dependências:
+```bash
+npm install
+```
+
+4. Inicie o servidor local:
+```bash
+npm run dev
+```
+
+Depois, abra no navegador o endereço que aparecer no terminal.
+
+## O que aprendi
+Durante a construção deste projeto, pude entender melhor:
+
+- **useState:** guarda o estado do componente, com um valor inicial, e ao ser atualizado faz o React redesenhar a tela.
+- **useEffect:** sincroniza o componente com sistemas externos, como a API de localidades do IBGE e o localStorage.
+- **Props:** passam dados e funções de um componente pai para os filhos.
+- **Interface (TypeScript):** define o formato dos dados e das props.
