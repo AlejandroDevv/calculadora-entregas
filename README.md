@@ -5,6 +5,8 @@ Com ela, o entregador registra cada dia de rota e acompanha o lucro (valor receb
 
 [Acesse o projeto](https://calculadora-entregas-inky.vercel.app/)
 
+![Tela da calculadora com dias cadastrados](docs/imagem-projeto.png)
+
 ## Funcionalidades
 - Cadastrar cada dia de rota (data, cidade, km, gasto com combustível, pacotes e valor recebido)
 - Sugerir e validar cidades de São Paulo com a API do IBGE
