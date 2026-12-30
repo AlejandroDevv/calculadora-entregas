@@ -1,7 +1,7 @@
 # Calculadora de Lucro por Rota de Entrega
 
 Projeto voltado para motoristas que entregam compras online.
-Com ela, o entregador registra cada dia de rota e acompanha o lucro (valor recebido menos o gasto com combustível), os quilômetros rodados, a quantidade de pacotes e o lucro por km.
+Com a calculadora, o entregador registra cada dia de rota e acompanha o lucro (valor recebido menos o gasto com combustível), os quilômetros rodados, a quantidade de pacotes e o lucro por km.
 
 [Acesse o projeto](https://calculadora-entregas-inky.vercel.app/)
 
@@ -60,3 +60,5 @@ Durante a construção deste projeto, pude entender melhor:
 - **useEffect:** sincroniza o componente com sistemas externos, como a API de localidades do IBGE e o localStorage.
 - **Props:** passam dados e funções de um componente pai para os filhos.
 - **Interface (TypeScript):** define o formato dos dados e das props.
+- **Métodos de array:** map para listar os dias, filter para excluir e filtrar por mês, e reduce para somar os totais.
+- **Deploy:** gerar o build e publicar o projeto na Vercel.
